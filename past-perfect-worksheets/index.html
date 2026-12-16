@@ -58,6 +58,7 @@ small{display:block;color:#736783;line-height:1.6;margin:15px 0}
 <option value="4">Worksheet 4 - Past Progressive and Past Perfect</option>
 <option value="5">Worksheet 5 - The Old Man and the Sea</option>
 <option value="6">Worksheet 6 - Modal Auxiliaries</option><option value="7">Worksheet 7 - Reflexive Pronouns</option>
+ <option value="8">Worksheet 8 - Listening: Sarah &amp; David</option>
 </select>
 
 <label for="name">Full Name</label>
@@ -193,6 +194,21 @@ const worksheets={
     [280,1000],[740,1150],
     [460,1280]
   ]
+},
+"8":{
+  image:"worksheet8.png",
+  title:"Worksheet_8_Listening_Sarah_and_David",
+  referenceWidth:1024,
+  name:[140,264,400,23],
+  cls:[685,264,120,22],
+  no:[910,264,80,22],
+  classPrefix:"M.5/",
+  spots:[
+    [280,350],[740,450],
+    [300,620],[740,800],
+    [280,1000],[740,1150],
+    [460,1280]
+  ]
 }
 
 };
@@ -265,6 +281,21 @@ async function render(){
  fit(c,f.name,nx*s,ny*s,nw*s,nf*s);
  fit(c,config.classPrefix+f.cls,cx*s,cy*s,cw*s,cf*s);
  fit(c,f.no,ox*s,oy*s,ow*s,of*s);
+ const downloadDate = new Date().toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'Asia/Bangkok'
+});
+
+if (config.image === 'worksheet8.png') {
+  c.save();
+  c.fillStyle = '#3d176a';
+  c.font = `bold ${18*s}px Arial`;
+  c.textAlign = 'right';
+  c.fillText('Downloaded: ' + downloadDate, 990*s, 300*s);
+  c.restore();
+}
 
  const stamp=
   `${f.name.toUpperCase()}  •  M.5/${f.cls}  •  NO.${f.no}`;
