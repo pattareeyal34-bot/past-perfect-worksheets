@@ -59,6 +59,7 @@ small{display:block;color:#736783;line-height:1.6;margin:15px 0}
 <option value="5">Worksheet 5 - The Old Man and the Sea</option>
 <option value="6">Worksheet 6 - Modal Auxiliaries</option><option value="7">Worksheet 7 - Reflexive Pronouns</option>
  <option value="8">Worksheet 8 - Listening: Sarah &amp; David</option>
+ <option value="9">Worksheet 9 - Tips for Travelers</option>
 </select>
 
 <label for="name">Full Name</label>
@@ -209,6 +210,21 @@ const worksheets={
     [280,1000],[740,1150],
     [460,1280]
   ]
+},
+"9":{
+  image:"worksheet9.png",
+  title:"Worksheet_9_Tips_for_Travelers",
+  referenceWidth:1024,
+  name:[310,171,270,22],
+  cls:[682,171,82,20],
+  no:[837,171,50,20],
+  classPrefix:"M.5/",
+  spots:[
+    [280,350],[740,450],
+    [300,620],[740,800],
+    [280,1000],[740,1150],
+    [460,1280]
+  ]
 }
 
 };
@@ -288,12 +304,17 @@ async function render(){
   timeZone: 'Asia/Bangkok'
 });
 
-if (config.image === 'worksheet8.png') {
+if (config.image === 'worksheet8.png' ||
+    config.image === 'worksheet9.png') {
   c.save();
   c.fillStyle = '#3d176a';
   c.font = `bold ${18*s}px Arial`;
   c.textAlign = 'right';
-  c.fillText('Downloaded: ' + downloadDate, 990*s, 300*s);
+
+  const dateY = config.image === 'worksheet9.png'
+    ? 205 : 300;
+
+  c.fillText('Downloaded: ' + downloadDate, 990*s, dateY*s);
   c.restore();
 }
 
